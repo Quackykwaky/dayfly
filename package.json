@@ -1,0 +1,43 @@
+{
+  "name": "dayfly",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "description": "Days fly. Keep thirty seconds.",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "vite app",
+    "build": "vite build app",
+    "typecheck": "tsc -p app --noEmit",
+    "test": "vitest run --root .",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "ios:sync": "node ios/sync.mjs",
+    "android:build": "bash android/build.sh",
+    "android:test": "node tests/android/live.mjs && node tests/android/sim.mjs capture && node tests/android/sim.mjs film",
+    "samples": "node tests/video/stand-ins.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "mediabunny": "^1.66.8",
+    "motion": "^15.0.3",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "selfsigned": "^5.5.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fake-indexeddb": "^6.2.9",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

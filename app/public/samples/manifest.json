@@ -1,0 +1,180 @@
+{
+ "samples": [
+  {
+   "id": "coffee",
+   "file": "samples/coffee.mp4",
+   "poster": "samples/coffee.jpg",
+   "title": "First coffee",
+   "hour": 7,
+   "minute": 10,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "morning",
+   "file": "samples/morning.mp4",
+   "poster": "samples/morning.jpg",
+   "title": "Morning light",
+   "hour": 7,
+   "minute": 45,
+   "facing": "user",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "dog",
+   "file": "samples/dog.mp4",
+   "poster": "samples/dog.jpg",
+   "title": "Good dog",
+   "hour": 8,
+   "minute": 30,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "cyclist",
+   "file": "samples/cyclist.mp4",
+   "poster": "samples/cyclist.jpg",
+   "title": "Riding in",
+   "hour": 9,
+   "minute": 15,
+   "facing": "environment",
+   "orientation": "landscape",
+   "durationMs": 6000
+  },
+  {
+   "id": "headphones",
+   "file": "samples/headphones.mp4",
+   "poster": "samples/headphones.jpg",
+   "title": "One good song",
+   "hour": 10,
+   "minute": 20,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "cafe",
+   "file": "samples/cafe.mp4",
+   "poster": "samples/cafe.jpg",
+   "title": "Long lunch",
+   "hour": 11,
+   "minute": 30,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "cafe-selfie",
+   "file": "samples/cafe-selfie.mp4",
+   "poster": "samples/cafe-selfie.jpg",
+   "title": "Us, again",
+   "hour": 11,
+   "minute": 50,
+   "facing": "user",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "park-ride",
+   "file": "samples/park-ride.mp4",
+   "poster": "samples/park-ride.jpg",
+   "title": "The long way round",
+   "hour": 13,
+   "minute": 10,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "skater",
+   "file": "samples/skater.mp4",
+   "poster": "samples/skater.jpg",
+   "title": "Second try",
+   "hour": 14,
+   "minute": 40,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "pool",
+   "file": "samples/pool.mp4",
+   "poster": "samples/pool.jpg",
+   "title": "In we go",
+   "hour": 15,
+   "minute": 50,
+   "facing": "environment",
+   "orientation": "landscape",
+   "durationMs": 6000
+  },
+  {
+   "id": "hug",
+   "file": "samples/hug.mp4",
+   "poster": "samples/hug.jpg",
+   "title": "Everyone at once",
+   "hour": 17,
+   "minute": 5,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "beach",
+   "file": "samples/beach.mp4",
+   "poster": "samples/beach.jpg",
+   "title": "Walking home",
+   "hour": 18,
+   "minute": 50,
+   "facing": "environment",
+   "orientation": "landscape",
+   "durationMs": 6000
+  },
+  {
+   "id": "bus",
+   "file": "samples/bus.mp4",
+   "poster": "samples/bus.jpg",
+   "title": "Last bus out",
+   "hour": 19,
+   "minute": 40,
+   "facing": "environment",
+   "orientation": "landscape",
+   "durationMs": 6000
+  },
+  {
+   "id": "dancing",
+   "file": "samples/dancing.mp4",
+   "poster": "samples/dancing.jpg",
+   "title": "Living room floor",
+   "hour": 20,
+   "minute": 30,
+   "facing": "user",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "party",
+   "file": "samples/party.mp4",
+   "poster": "samples/party.jpg",
+   "title": "Too loud to talk",
+   "hour": 21,
+   "minute": 30,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  },
+  {
+   "id": "campfire",
+   "file": "samples/campfire.mp4",
+   "poster": "samples/campfire.jpg",
+   "title": "By the fire",
+   "hour": 22,
+   "minute": 30,
+   "facing": "environment",
+   "orientation": "portrait",
+   "durationMs": 6000
+  }
+ ]
+}

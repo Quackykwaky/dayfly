@@ -1,0 +1,9 @@
+// Today with a full day in it: ring hidden, ring shown, a scroll, the button. node ad/capture/today.mjs
+import { open, at, seed, DAY } from './lib.mjs'; import fs from 'node:fs'; import { fileURLToPath } from 'node:url';
+const out = fileURLToPath(new URL('../screens/today/', import.meta.url)).replaceAll('\\', '/'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+const [b, p] = await open(); await seed(p, DAY); await p.evaluate(async ms => { const { store, clock } = window.__dayfly; clock.set(ms); await store.tick(); location.hash = '#/today'; }, at(23, 0)); await p.getByTestId('timeline').waitFor(); await p.waitForTimeout(3000);
+const N = 60, max = 1100, shot = f => p.screenshot({ path: out + f, type: 'jpeg', quality: 95 });
+const box = await p.evaluate(() => { const q = s => { const r = document.querySelector(s)?.getBoundingClientRect(); return r && [r.x, r.y, r.width, r.height]; }; return { ring: q('.today-ring .df-ring'), cta: q('[data-testid=finish-day]'), left: document.querySelector('[data-testid=remaining]').textContent, h: document.querySelector('.screen').scrollHeight }; });
+await p.addStyleTag({ content: '.today-ring .df-ring{opacity:var(--r,1)}' }); await p.evaluate(() => document.documentElement.style.setProperty('--r', '0')); await shot('noring.jpg'); await p.evaluate(() => document.documentElement.style.setProperty('--r', '1'));
+for (let i = 0; i <= N; i++) { await p.evaluate(y => { document.querySelector('.screen').scrollTop = y; }, i / N * max); await shot(`s${String(i).padStart(2, '0')}.jpg`); }
+box.scrolled = await p.evaluate(() => [document.querySelector('.screen').scrollTop, document.querySelector('[data-testid=finish-day]').getBoundingClientRect().toJSON()]); fs.writeFileSync(out + 'box.json', JSON.stringify(box)); console.log(JSON.stringify(box)); await b.close();

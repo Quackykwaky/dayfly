@@ -1,0 +1,19 @@
+node_modules/
+dist/
+server/data/
+ad/frames/
+*.log
+android/build/
+android/debug.keystore
+ios/Dayfly/www/
+ios/build/
+ad/footage/
+# kept on this PC only
+/Sundown_launch_film.mp4
+deliverables/
+ad/*.mp4
+ad/audio/*.wav
+ad/screens/
+# stock footage, see resources/LICENSES.md
+app/public/samples/*.mp4
+app/public/samples/*.jpg

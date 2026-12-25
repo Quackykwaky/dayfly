@@ -1,0 +1,44 @@
+# Builds the iOS app and plays a simulated day in a real iPhone Simulator on a Mac in the cloud.
+# The screenshots, a screen recording and the simulator app are attached to each run.
+name: iOS
+on:
+  workflow_dispatch:
+  push: { branches: [main] }
+permissions: { contents: write } # only to store the results on the ios-results branch
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run samples # drawn stand-ins, the stock footage is not in the repository
+      - run: npm run build && npm run ios:sync
+      - name: Build
+        run: |
+          mkdir -p out && xcodebuild -version
+          xcodebuild -project ios/Dayfly.xcodeproj -scheme Dayfly -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > out/build.log 2>&1 || { grep -E 'error:|warning:' out/build.log | sort -u | head -60; tail -30 out/build.log; exit 1; }
+          ditto -c -k --keepParent build/Build/Products/Debug-iphonesimulator/Dayfly.app out/Dayfly-simulator.zip
+      - name: Run in the simulator
+        run: |
+          ID=$(xcrun simctl list devices available -j | node -e "const d=JSON.parse(require('fs').readFileSync(0)).devices;const r=Object.keys(d).filter(k=>k.includes('iOS')).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).reverse();console.log(r.flatMap(k=>d[k]).find(x=>/^iPhone/.test(x.name)).udid)")
+          xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Dayfly.app
+          xcrun simctl io "$ID" recordVideo --codec h264 --force out/simulated-day.mp4 & REC=$!
+          xcrun simctl launch "$ID" app.dayfly -sim
+          for i in 1 2 3 4 5 6; do sleep 10; xcrun simctl io "$ID" screenshot "out/screen-$i.png"; done
+          kill -INT $REC; wait $REC || true
+          xcrun simctl spawn "$ID" launchctl list | grep app.dayfly # fails if the app has crashed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: dayfly-ios, path: out }
+      - name: Store the results on the ios-results branch
+        if: always()
+        run: |
+          mkdir -p out && echo "${{ github.sha }} ${{ job.status }}" > out/status.txt
+          cd out && git init -q -b ios-results && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Results for ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ios-results

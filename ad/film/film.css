@@ -1,0 +1,23 @@
+@font-face{font-family:Geist;src:url(../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{background:#fff;overflow:hidden;font-family:Geist;font-variant-numeric:tabular-nums;color:#101514}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0}
+#stage>canvas,#persp{position:absolute;inset:0;width:1920px;height:1080px}
+#persp{perspective:2600px;perspective-origin:50% 50%}
+#phone,#shadow{position:absolute;left:50%;top:50%;width:828px;height:1736px;margin:-868px 0 0 -414px}
+#phone{transform-style:preserve-3d}
+#shadow{border-radius:140px;background:rgba(20,44,44,.5);filter:blur(56px)}
+#walls{position:absolute;inset:0;transform-style:preserve-3d}
+#walls i{position:absolute;inset:0;border-radius:132px;background:linear-gradient(100deg,#c9d1cf,#f6f8f7 22%,#aab4b1 55%,#eef2f0 82%,#b9c3c0)}
+#bezel{position:absolute;inset:6px;border-radius:126px;background:#0b0e0d;box-shadow:inset 0 0 0 3px #2a3230}
+#screen{position:absolute;inset:24px;border-radius:108px;overflow:hidden;background:#fff}
+#screen{isolation:isolate}#screen>*{position:absolute}
+.geo{visibility:hidden}#shut{left:256px;top:1384px;width:268px;height:268px}#dring{left:194px;top:232px;width:392px;height:392px}#cta{left:39px;top:1540px;width:702px;height:116px}
+#under,#shot,#fly{left:0;top:0;width:780px;height:1688px}
+#st{left:0;right:0;top:28px;padding:0 64px;font:600 30px Geist;display:flex;justify-content:space-between;align-items:center}
+#st i{width:48px;height:24px;border-radius:8px;border:3px solid;background:linear-gradient(90deg,currentColor 72%,transparent 0);background-clip:content-box;padding:3px}
+#touch{width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:rgba(255,255,255,.42);border:3px solid rgba(255,255,255,.85);box-shadow:0 6px 30px rgba(16,21,20,.35)}
+#note{left:20px;right:20px;top:84px;height:190px;border-radius:52px;background:#fff;color:#101514;display:flex;gap:28px;align-items:center;padding:0 34px;box-shadow:0 0 0 2px rgba(16,21,20,.06),0 28px 80px rgba(16,21,20,.3)}
+#note svg{flex:none;width:104px;height:104px;background:#fff;border-radius:28px;box-shadow:0 0 0 2px #e3e7e5}#note small{display:block;font:500 23px/1.3 Geist;color:#5c6664}#note b{display:block;font:600 33px/1.3 Geist}#note span{font:400 28.5px/1.3 Geist;color:#5c6664;white-space:nowrap}
+#hole{position:absolute;left:50%;top:46px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#050707;box-shadow:inset 0 0 0 4px #161c1b}
+#glare{position:absolute;inset:24px;border-radius:108px}
+#phone,#shadow{visibility:hidden}

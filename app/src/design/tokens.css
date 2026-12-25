@@ -1,0 +1,104 @@
+:root {
+  color-scheme: light;
+  /* paper and ink */
+  --paper: #ffffff;
+  --mist: #f4f6f5;
+  --mist-2: #e9edeb;
+  --line: #e3e7e5;
+  --line-strong: #8b9693;     /* 3:1 on paper: control outlines, switch off */
+  --tick: #b7c0bd;            /* a second still to be lived */
+  --ink: #101514;
+  --ink-2: #5c6664;
+  --ink-hover: #262d2b;
+  --danger: #b3261e;
+  --film: #0b0e0d;            /* behind video, never pure black */
+  --on-film: #ffffff;
+  --on-film-2: rgb(255 255 255 / 0.74);
+  --film-control: rgb(11 14 13 / 0.46);
+
+  /* hours. -ink is the readable text pair, -soft the quiet background */
+  --tint-dawn: #ff9db0;      --tint-dawn-ink: #a82a4a;      --tint-dawn-soft: #ffeef1;
+  --tint-morning: #ffc531;   --tint-morning-ink: #7d5200;   --tint-morning-soft: #fff5db;
+  --tint-noon: #8bd450;      --tint-noon-ink: #386c10;      --tint-noon-soft: #eff9e6;
+  --tint-afternoon: #2fbfef; --tint-afternoon-ink: #06617f; --tint-afternoon-soft: #e3f6fd;
+  --tint-evening: #ff7a45;   --tint-evening-ink: #a93a0c;   --tint-evening-soft: #ffede5;
+  --tint-night: #6b6bf2;     --tint-night-ink: #4442be;     --tint-night-soft: #ededfe;
+  /* the current hour; set by [data-tint] */
+  --tint: var(--tint-afternoon);
+  --tint-ink: var(--tint-afternoon-ink);
+  --tint-soft: var(--tint-afternoon-soft);
+  --on-tint: var(--ink);
+
+  /* type */
+  --font: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-display: 600 clamp(2.25rem, 1.6rem + 3.2vw, 3.25rem)/1.04 var(--font);
+  --text-title: 600 1.625rem/1.16 var(--font);
+  --text-heading: 600 1.1875rem/1.28 var(--font);
+  --text-body: 400 1.0625rem/1.47 var(--font);
+  --text-label: 550 0.9375rem/1.33 var(--font);
+  --text-small: 450 0.8125rem/1.38 var(--font);
+  --track-display: -0.035em;
+  --track-title: -0.022em;
+  --track-body: -0.006em;
+
+  /* space, 4 px base */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+  --gutter: clamp(16px, 5vw, 28px);
+  --measure: 560px;
+  --touch: 44px;
+
+  /* radii */
+  --r-s: 10px; --r-m: 14px; --r-l: 20px; --r-xl: 28px; --r-full: 999px;
+
+  /* depth: only things that truly float get a shadow */
+  --shadow-1: 0 1px 2px rgb(16 21 20 / 0.08), 0 2px 6px rgb(16 21 20 / 0.06);
+  --shadow-2: 0 2px 6px rgb(16 21 20 / 0.08), 0 14px 36px rgb(16 21 20 / 0.16);
+
+  /* motion */
+  --t-fast: 120ms; --t-base: 220ms; --t-slow: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* safe areas */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+
+  --z-nudge: 60; --z-sheet: 80;
+}
+[data-tint='dawn'] { --tint: var(--tint-dawn); --tint-ink: var(--tint-dawn-ink); --tint-soft: var(--tint-dawn-soft); --on-tint: var(--ink); }
+[data-tint='morning'] { --tint: var(--tint-morning); --tint-ink: var(--tint-morning-ink); --tint-soft: var(--tint-morning-soft); --on-tint: var(--ink); }
+[data-tint='noon'] { --tint: var(--tint-noon); --tint-ink: var(--tint-noon-ink); --tint-soft: var(--tint-noon-soft); --on-tint: var(--ink); }
+[data-tint='afternoon'] { --tint: var(--tint-afternoon); --tint-ink: var(--tint-afternoon-ink); --tint-soft: var(--tint-afternoon-soft); --on-tint: var(--ink); }
+[data-tint='evening'] { --tint: var(--tint-evening); --tint-ink: var(--tint-evening-ink); --tint-soft: var(--tint-evening-soft); --on-tint: var(--ink); }
+[data-tint='night'] { --tint: var(--tint-night); --tint-ink: var(--tint-night-ink); --tint-soft: var(--tint-night-soft); --on-tint: #fff; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-body);
+  letter-spacing: var(--track-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+button, input { font: inherit; letter-spacing: inherit; font-variant-numeric: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* two-tone, so it shows on paper and on film */
+:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--paper); }
+[data-tone='film'] :focus-visible, [data-tone='film']:focus-visible { outline-color: #fff; box-shadow: 0 0 0 3px rgb(11 14 13 / 0.7); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
