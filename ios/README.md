@@ -10,7 +10,7 @@ uses iOS itself for the camera permission, haptics, Photos, the share sheet and 
 The simulator has no camera: choose "Try a simulated day", or switch on the `-sim` launch argument in the scheme.
 
 **Without a Mac:** push this folder to a GitHub repository. `.github/workflows/ios.yml` builds the app on a Mac in the cloud,
-opens a simulated day in an iPhone Simulator and attaches screenshots, a recording and the simulator app to the run.
+taps through a simulated day in an iPhone Simulator and stores screenshots and a recording on the `ios-results` branch.
 
 ## On a real iPhone
 In Xcode choose your team under Signing. A free Apple ID works for your own phone; TestFlight and the App Store need the paid Apple Developer Program.
